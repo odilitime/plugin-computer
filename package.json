@@ -1,0 +1,74 @@
+{
+  "name": "@elizaos/plugin-computer",
+  "description": "Plugin for desktop automation (mouse, keyboard, screen) with workflow support",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "keywords": [
+    "plugin",
+    "elizaos",
+    "computer",
+    "automation",
+    "desktop",
+    "mouse",
+    "keyboard",
+    "screen"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/elizaos/eliza.git"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@elizaos/core": "workspace:*",
+    "@nut-tree-fork/nut-js": "^4.2.6",
+    "jimp": "^0.22.12",
+    "zod": "^3.25.23"
+  },
+  "devDependencies": {
+    "tsup": "8.5.0",
+    "typescript": "5.8.3",
+    "prettier": "3.5.3",
+    "@types/node": "^20.11.0"
+  },
+  "scripts": {
+    "dev": "bun run build.ts --watch",
+    "build": "bun run build.ts",
+    "lint": "prettier --write ./src",
+    "test": "elizaos test",
+    "format": "prettier --write ./src",
+    "format:check": "prettier --check ./src",
+    "clean": "rm -rf dist .turbo node_modules .turbo-tsconfig.json tsconfig.tsbuildinfo"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "resolutions": {
+    "zod": "3.25.23"
+  },
+  "agentConfig": {
+    "pluginType": "elizaos:plugin:1.0.0",
+    "pluginParameters": {
+      "COMPUTER_DRIVER": {
+        "type": "string",
+        "description": "Automation driver to use (nutjs, robotjs, python). Defaults to nutjs.",
+        "required": false,
+        "sensitive": false
+      }
+    }
+  }
+}
+

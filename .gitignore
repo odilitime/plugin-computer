@@ -1,0 +1,12 @@
+node_modules
+dist
+.turbo
+.turbo-tsconfig.json
+tsconfig.tsbuildinfo
+*.log
+.env
+.DS_Store
+
+
+
+
